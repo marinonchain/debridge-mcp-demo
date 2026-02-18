@@ -79,7 +79,7 @@ export default function App() {
   );
 
   return (
-    <div className="flex flex-col h-dvh max-w-[780px] mx-auto antialiased">
+    <div className="flex flex-col h-dvh max-w-[780px] mx-auto antialiased lg:h-[calc(100dvh-6rem)] lg:my-12 lg:rounded-2xl lg:border lg:border-dark-3 lg:shadow-2xl lg:shadow-black/40 lg:overflow-hidden">
       <Header />
       {showWelcome && messages.length === 0 ? (
         <main className="flex-1 overflow-y-auto p-6 flex flex-col gap-5 scroll-smooth">

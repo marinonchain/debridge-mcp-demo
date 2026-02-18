@@ -8,19 +8,36 @@ const TOOL_LABELS = {
   get_trade_dapp_url: "Generating swap link",
 };
 
-function renderMarkdown(text) {
-  return text
+function inline(str) {
+  return str
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(
       /\[([^\]]+)\]\(([^)]+)\)/g,
       '<a href="$2" target="_blank" rel="noopener">$1</a>'
-    )
-    .replace(/^[-*] (.+)$/gm, "<li>$1</li>")
-    .replace(/((?:<li>.*<\/li>\n?)+)/g, "<ul>$1</ul>")
-    .replace(/\n\n/g, "</p><p>")
-    .replace(/\n/g, "<br>")
-    .replace(/^(.+)$/, "<p>$1</p>");
+    );
+}
+
+function renderMarkdown(text) {
+  const blocks = text.trim().replace(/\n{3,}/g, "\n\n").split(/\n\n/);
+
+  return blocks
+    .map((block) => {
+      const lines = block.split("\n").filter((l) => l.trim());
+      if (!lines.length) return "";
+
+      if (lines.every((l) => /^[-*] /.test(l))) {
+        return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^[-*] /, ""))}</li>`).join("")}</ul>`;
+      }
+
+      if (lines.every((l) => /^\d+\. /.test(l))) {
+        return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>`;
+      }
+
+      return `<p>${lines.map((l) => inline(l)).join("<br>")}</p>`;
+    })
+    .filter(Boolean)
+    .join("");
 }
 
 function escapeHtml(text) {
@@ -56,7 +73,7 @@ export default function ChatMessages({ messages, toolSteps, thinking }) {
                 />
               ) : (
                 <div
-                  className="bubble px-[18px] py-3.5 rounded-2xl text-sm leading-[1.7] break-words bg-dark-2 border border-dark-3 rounded-bl"
+                  className="bubble px-6 py-5 rounded-[20px] text-[15px] leading-[1.65] break-words bg-dark-2 border border-white-custom/[0.06] rounded-bl"
                   dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.content) }}
                 />
               )}
