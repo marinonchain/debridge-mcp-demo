@@ -1,0 +1,19 @@
+{
+  "name": "debridge-demo-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "build": "echo 'No build step required — debridge-mcp ships pre-built dist'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "cors": "^2.8.5",
+    "debridge-mcp": "github:debridge-finance/debridge-mcp",
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1"
+  }
+}
