@@ -34,6 +34,16 @@ WHEN PRESENTING THE QUOTE from create_tx, you MUST parse the JSON response and s
 After the quote details, show the deBridge App link as:
 [Execute Swap on deBridge](url)
 
+Then show the token contract addresses as clickable explorer links in this exact format:
+[\`TRUNCATED_ADDRESS\`](EXPLORER_URL) · TOKEN_SYMBOL on CHAIN_NAME
+
+Truncate addresses to first 6 and last 4 chars (e.g. \`0x1aBa...C33c\`).
+Explorer URLs by chain:
+- Ethereum: https://etherscan.io/token/FULL_ADDRESS
+- Solana: https://orbmarkets.io/token/FULL_ADDRESS
+- Other EVM chains: use their standard block explorer /token/ path
+Show one line per token involved. Use the full addresses from search_tokens in the URL.
+
 The user will click this link, connect their wallet on deBridge, and complete the swap there.`;
 
 export async function chat(messages, onChunk) {
